@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - Web Player</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fab fa-spotify"></i>
+                <span>Spotify</span>
+            </div>
+            
+            <nav class="nav-links">
+                <ul>
+                    <li class="active"><a href="#"><i class="fas fa-home"></i> <span>Home</span></a></li>
+                    <li><a href="#"><i class="fas fa-search"></i> <span>Search</span></a></li>
+                    <li><a href="#"><i class="fas fa-book-open"></i> <span>Your Library</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="library-actions">
+                <ul>
+                    <li><a href="#"><div class="action-icon create-playlist"><i class="fas fa-plus"></i></div> <span>Create Playlist</span></a></li>
+                    <li><a href="#"><div class="action-icon liked-songs"><i class="fas fa-heart"></i></div> <span>Liked Songs</span></a></li>
+                </ul>
+            </div>
+            
+            <hr class="divider">
+            
+            <div class="playlists-scroll">
+                <ul>
+                    <li><a href="#">My Playlist #1</a></li>
+                    <li><a href="#">Chill Vibes</a></li>
+                    <li><a href="#">Focus Flow</a></li>
+                    <li><a href="#">Late Night Drive</a></li>
+                    <li><a href="#">Workout Mix</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="nav-buttons">
+                    <button class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="user-menu">
+                    <button class="upgrade-btn">Explore Premium</button>
+                    <button class="install-btn"><i class="far fa-arrow-alt-circle-down"></i> Install App</button>
+                    <button class="profile-btn"><i class="far fa-user"></i></button>
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                <div class="greeting-section">
+                    <h2>Good evening</h2>
+                    <div class="recent-grid">
+                        <!-- Six small cards -->
+                        <div class="recent-card" data-index="0">
+                            <img src="cover_through_the_night.png" alt="Cover" class="recent-cover" onerror="this.src='https://placehold.co/80x80/282828/fff?text=Art'">
+                            <span class="recent-title">Through The Night</span>
+                            <div class="play-btn-small"><i class="fas fa-play"></i></div>
+                        </div>
+                        <div class="recent-card" data-index="1">
+                            <img src="cover_be_the_one.png" alt="Cover" class="recent-cover" onerror="this.src='https://placehold.co/80x80/282828/fff?text=Art'">
+                            <span class="recent-title">Be The One</span>
+                            <div class="play-btn-small"><i class="fas fa-play"></i></div>
+                        </div>
+                        <div class="recent-card" data-index="2">
+                            <img src="cover_bad_memory.png" alt="Cover" class="recent-cover" onerror="this.src='https://placehold.co/80x80/282828/fff?text=Art'">
+                            <span class="recent-title">Bad Memory</span>
+                            <div class="play-btn-small"><i class="fas fa-play"></i></div>
+                        </div>
+                        <div class="recent-card" data-index="3">
+                            <img src="cover_hawa_hawa.png" alt="Cover" class="recent-cover" onerror="this.src='https://placehold.co/80x80/282828/fff?text=Art'">
+                            <span class="recent-title">Hawa Hawa</span>
+                            <div class="play-btn-small"><i class="fas fa-play"></i></div>
+                        </div>
+                        <div class="recent-card">
+                            <img src="https://placehold.co/80x80/282828/fff?text=Pop" alt="Cover" class="recent-cover">
+                            <span class="recent-title">Pop Rising</span>
+                        </div>
+                        <div class="recent-card">
+                            <img src="https://placehold.co/80x80/282828/fff?text=Lofi" alt="Cover" class="recent-cover">
+                            <span class="recent-title">lofi beats</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Featured Songs</h2>
+                        <span class="show-all">Show all</span>
+                    </div>
+                    <div class="card-grid" id="song-list">
+                        <!-- Song cards will be injected here by JS -->
+                    </div>
+                </div>
+                
+                <div class="spacer"></div> <!-- Space for playbar -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Bottom Playbar -->
+    <footer class="playbar">
+        <div class="now-playing">
+            <img src="https://placehold.co/56x56/282828/fff?text=Art" alt="Cover Art" id="current-cover" class="now-playing-cover">
+            <div class="track-info">
+                <a href="#" class="track-title" id="current-title">Select a song</a>
+                <a href="#" class="track-artist" id="current-artist">-</a>
+            </div>
+            <button class="icon-btn heart-btn"><i class="far fa-heart"></i></button>
+        </div>
+
+        <div class="player-controls">
+            <div class="control-buttons">
+                <button class="icon-btn"><i class="fas fa-random"></i></button>
+                <button class="icon-btn" id="prev-btn"><i class="fas fa-step-backward"></i></button>
+                <button class="play-pause-btn" id="play-pause-btn"><i class="fas fa-play"></i></button>
+                <button class="icon-btn" id="next-btn"><i class="fas fa-step-forward"></i></button>
+                <button class="icon-btn"><i class="fas fa-redo-alt"></i></button>
+            </div>
+            <div class="playback-bar">
+                <span class="time current-time" id="current-time">0:00</span>
+                <div class="progress-container" id="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <span class="time total-time" id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <div class="extra-controls">
+            <button class="icon-btn"><i class="fas fa-microphone"></i></button>
+            <button class="icon-btn"><i class="fas fa-bars"></i></button>
+            <button class="icon-btn"><i class="fas fa-laptop-house"></i></button>
+            <div class="volume-control">
+                <button class="icon-btn"><i class="fas fa-volume-up"></i></button>
+                <div class="volume-container" id="volume-container">
+                    <div class="volume-bar" id="volume-bar" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <audio id="audio-player"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
